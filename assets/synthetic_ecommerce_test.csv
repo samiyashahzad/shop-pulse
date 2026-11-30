@@ -1,0 +1,15 @@
+Order_ID,Customer_ID,Product_Name,Category,Order_Date,Quantity,Unit_Price,Discount,Payment_Method,City,Revenue
+ORD-1001,CUST-001,Wireless Mouse,Electronics,2026-01-05,2,25.00,10,Card,Lahore,45.00
+ORD-1001,CUST-001,USB-C Hub,Electronics,2026-01-05,1,40.00,0,Card,Lahore,40.00
+ORD-1002,CUST-002,Notebook,Stationery,2026-01-06,3,8.00,0,Cash,Karachi,24.00
+ORD-1002,CUST-002,Desk Lamp,Home,2026-01-06,1,30.00,10,Cash,Karachi,27.00
+ORD-1003,CUST-001,Wireless Mouse,Electronics,2026-01-10,1,25.00,0,Card,Lahore,25.00
+ORD-1003,CUST-001,Notebook,Stationery,2026-01-10,2,8.00,0,Card,Lahore,16.00
+ORD-1004,CUST-003,Water Bottle,Home,2026-01-12,2,15.00,0,Digital Wallet,Islamabad,30.00
+ORD-1005,CUST-004,Keyboard,Electronics,2026-01-18,1,55.00,10,Card,Rawalpindi,49.50
+ORD-1005,CUST-004,Mouse Pad,Electronics,2026-01-18,2,12.00,0,Card,Rawalpindi,24.00
+ORD-1006,CUST-002,Desk Lamp,Home,2026-01-23,2,30.00,0,Cash,Karachi,60.00
+ORD-1007,CUST-005,Notebook,Stationery,2026-02-02,5,8.00,5,Card,Lahore,38.00
+ORD-1008,CUST-003,Wireless Mouse,Electronics,2026-02-08,3,25.00,0,Digital Wallet,Islamabad,75.00
+ORD-1009,CUST-005,Water Bottle,Home,2026-02-14,1,15.00,0,Card,Lahore,15.00
+ORD-1010,CUST-001,Keyboard,Electronics,2026-02-20,1,55.00,0,Card,Lahore,55.00
