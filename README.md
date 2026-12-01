@@ -81,8 +81,8 @@ The Excel workbook can include Executive Summary, Sales Summary, Product Perform
 - **NumPy** — supports safe numerical calculations and missing-value handling.
 - **Plotly** — creates interactive charts with hover, zoom, and responsive controls.
 - **OpenPyXL and XLRD** — read Excel workbook formats.
-- **ReportLab** — creates local PDF reports.
 - **XlsxWriter** — creates formatted Excel workbooks.
+- **ReportLab** — creates local PDF reports.
 
 ## Project structure
 
