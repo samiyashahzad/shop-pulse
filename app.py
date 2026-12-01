@@ -23,34 +23,28 @@ from utils.styles import apply_styles, render_empty_state, render_sidebar, style
 BI_PALETTE = ["#4F46E5", "#7C3AED", "#0EA5E9", "#10B981", "#F59E0B", "#EC0A8F", "#CBD5E1"]
 
 
-# Set page-wide Streamlit options before rendering any dashboard elements.
 st.set_page_config(page_title="ShopPulse | Analytics", page_icon="📊", layout="wide", initial_sidebar_state="expanded")
-
-# Apply the shared design and initialize session state before loading user data.
 apply_styles()
 initialize_session_state()
 render_sidebar()
 
-# Read the dataset stored for this Streamlit session.
 dataframe = get_uploaded_dataset()
 if dataframe is None:
     st.markdown('<div class="sp-kicker">Overview · Local workspace</div><div class="sp-page-title">ShopPulse Analytics</div>', unsafe_allow_html=True)
     render_empty_state("Upload a dataset to activate the dashboard", "Open Upload Data from the sidebar to load a CSV or Excel file. All dashboard values will then be calculated from that dataset.")
     st.stop()
 
-# Reuse the saved column mapping, or infer one when this dataset has none.
 mapping = st.session_state[MAPPING_KEY]
 if not mapping:
     mapping = detect_column_mapping(dataframe)
     st.session_state[MAPPING_KEY] = mapping
 
-# Add normalized analysis columns without changing the uploaded DataFrame.
 analytics_frame, analytics_info = build_analytics_frame(dataframe, mapping)
 dataset_signature = st.session_state.get("shoppulse_dataset_signature", "active")
 st.session_state.setdefault("dashboard_filter_version", 0)
 filter_suffix = f"{str(dataset_signature)[-16:]}_{st.session_state['dashboard_filter_version']}"
 
-# Row 1: collect the available dashboard filters in one place.
+# Row 1: unified header and inline slicer bar.
 header_column, slicer_column = st.columns([.9, 4.1], gap="small")
 with header_column:
     st.markdown('<div class="sp-kicker">Business intelligence</div><div class="sp-page-title" style="font-size:2rem;margin-top:.25rem">ShopPulse Analytics</div><div style="color:#64748B;font-size:.82rem;margin-top:.3rem">Live overview of your uploaded commerce data.</div>', unsafe_allow_html=True)
@@ -101,12 +95,11 @@ with slicer_column:
                 st.session_state["dashboard_filter_version"] += 1
                 st.rerun()
 
-# Apply selected filters before calculating metrics or rendering charts.
 filtered_frame = filter_analytics_frame(analytics_frame, analytics_info, date_range, category, payment_method, product_query, customer_query)
 base_kpis = calculate_kpis(filtered_frame, analytics_info)
 aov = average_order_value(filtered_frame, analytics_info)
 
-# Row 2: show filtered headline metrics beside the revenue trend.
+# Row 2: balanced KPI-and-trend split.
 kpi_column, trend_column = st.columns([1.15, 1.35], gap="small")
 primary_kpis = [
     ("Total Revenue", base_kpis["Total Revenue"], "↗", ""),
@@ -152,7 +145,7 @@ with trend_column:
             style_plotly_figure(figure, height=245)
             st.plotly_chart(figure, use_container_width=True)
 
-# Row 3: prepare category, product, and order summaries for their charts.
+# Row 3: equal three-column analytics tiles.
 category_tile, product_tile, order_tile = st.columns(3, gap="small")
 category_data = category_revenue(filtered_frame, analytics_info)
 products = top_products(filtered_frame, analytics_info)
@@ -195,7 +188,7 @@ with order_tile:
             style_plotly_figure(figure, height=245)
             st.plotly_chart(figure, use_container_width=True)
 
-# Row 4: compare repeat-customer behavior with category-level sales results.
+# Row 4: customer frequency and sales summary.
 frequency = customer_purchase_frequency(filtered_frame, analytics_info)
 customer_tile, summary_tile = st.columns([1, 1.5], gap="small")
 with customer_tile:
@@ -232,7 +225,6 @@ with summary_tile:
             formatters = {column: "{:,.2f}" for column in ["Quantity Sold", "Revenue", "Average Order Value"] if column in summary_table.columns}
             st.dataframe(summary_table.style.format(formatters), use_container_width=True, hide_index=True, height=230)
 
-# Keep the full product breakdown and calculation note available on demand.
 with st.expander("Detailed product table and calculation note"):
     if products.empty:
         st.info("Product detail is unavailable.", icon="💡")
